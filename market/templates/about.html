@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#F0FFF0;
+    color: #333;
+    min-height:100vh;
+    display: flex;
+    flex-direction: column;
+}
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#A8E6A3;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+    letter-spacing: 1px;
+}
+nav .nav-links {
+    display: flex;
+    gap: 15px;
+}
+nav a{
+    text-decoration:none;
+    color:#5CB338;
+    background: white;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+nav a:hover{
+    background:#5CB338;
+    color:white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(92,179,56,0.3);
+}
+
+/* HERO HEADER (Optional style for the page header) */
+.page-header {
+    background: linear-gradient(rgba(74, 155, 46, 0.8), rgba(74, 155, 46, 0.8)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.page-header h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+.page-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* CONTENT BOX */
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.container{
+    width:100%;
+    max-width: 900px;
+    background:white;
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+/* TEXT */
+.container p{
+    font-size:17px;
+    line-height:1.8;
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* HIGHLIGHT BOX */
+.box{
+    background:#F0FFF0;
+    border-left:6px solid #5CB338;
+    padding:20px;
+    margin:25px 0;
+    border-radius:0 10px 10px 0;
+    box-shadow: 0 4px 10px rgba(92,179,56,0.05);
+    transition: transform 0.3s ease;
+}
+.box:hover {
+    transform: translateX(5px);
+}
+.box p {
+    margin-bottom: 0;
+    font-size: 16px;
+    color: #2C662C;
+}
+.highlight{
+    font-weight:700;
+    color:#5CB338;
+    background: #E7F8EB;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* FOOTER */
+footer{
+    background:#A8E6A3;
+    color:#2C662C;
+    text-align:center;
+    padding:30px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        padding:20px;
+        gap: 15px;
+    }
+    .container {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Farm Connect</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/login/">Login</a>
+        <a href="/register/">Register</a>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>About Farm Connect</h1>
+    <p>Empowering local farmers through a secure digital marketplace.</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrapper">
+    <div class="container">
+        
+        <p>
+        <strong>Farm Connect</strong> is an innovative online open market platform designed to help local farmers sell their agricultural products directly to customers, entirely eliminating the need for middlemen.
+        </p>
+        
+        <div class="box">
+            <p>
+            ✔ <strong>Empowerment:</strong> Farmers can set their own product prices.<br>
+            ✔ <strong>Freshness:</strong> Customers can directly purchase fresh farm products straight from the source.
+            </p>
+        </div>
+        
+        <p>
+        The platform follows a simple, transparent revenue model where a <span class="highlight">20% commission goes to the admin</span> for maintaining and marketing the platform, while a massive <span class="highlight">80% of the payment goes directly to the farmer</span>.
+        </p>
+        
+        <div class="box">
+            <p>
+            🟢 Farmers can only add products when the <strong>market is OPEN</strong> by the admin.<br>
+            🔴 When the admin closes the market, new products cannot be listed.
+            </p>
+        </div>
+        
+        <p>
+        If the market is closed, farmers will not be able to sell products, and any active listings will be controlled or removed by the admin. In such cases, farmers will not receive payment for restricted sales. This ensures the market is always fully regulated and secure.
+        </p>
+        
+        <div class="box">
+            <p>
+            ✔ Ensures a fair trading system for all.<br>
+            ✔ Prevents unauthorized or unverified sales.<br>
+            ✔ Maintains strict marketplace quality control.
+            </p>
+        </div>
+        
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Farm Connect. All Rights Reserved.
+</footer>
+
+</body>
+</html>

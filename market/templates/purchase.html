@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Product - Farm Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #F0FFF0; }
+        nav { background: #A8E6A3; padding: 20px 80px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 30px; font-weight: bold; color: white; }
+        .home-btn { background: white; color: #5CB338; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        .home-btn:hover { background: #5CB338; color: white; }
+        
+        .container { width: 100%; max-width: 600px; margin: 50px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .heading { text-align: center; color: #2C662C; margin-bottom: 20px; }
+        .product-details { background: #E7F8EB; padding: 20px; border-radius: 10px; margin-bottom: 30px; color: #2F7A3E; }
+        .product-details p { margin-bottom: 10px; font-weight: 500; }
+        
+        form { display: flex; flex-direction: column; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; text-align: left; }
+        .input-group label { font-weight: 500; color: gray; margin-bottom: 8px; font-size: 14px; }
+        .input-group input, .input-group textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 16px; background: #F9F9F9; transition: 0.3s; }
+        .input-group input:focus, .input-group textarea:focus { border-color: #5CB338; background: white; }
+        
+        .btn { padding: 15px; background: #5CB338; color: white; font-size: 18px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #4A9B2E; }
+        .error { color: red; background: #FDECEC; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Farm Connect</div>
+        <a href="/" class="home-btn">Home</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="heading">Buy Product</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <div class="product-details">
+            <p><strong>Product Name:</strong> {{ product.name }}</p>
+            <p><strong>Price Per {{ product.unit }}:</strong> ₹{{ product.price }}</p>
+            <p><strong>Available Quantity:</strong> {{ product.quantity }} {{ product.unit }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group">
+                <label>Customer Name</label>
+                <input type="text" name="customer_name" required>
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" name="phone" required>
+            </div>
+            <div class="input-group">
+                <label>Address</label>
+                <textarea name="address" rows="3" required></textarea>
+            </div>
+            <div class="input-group">
+                <label>Quantity to Buy ({{ product.unit }})</label>
+                <input type="number" name="quantity" min="1" max="{{ product.quantity }}" required>
+            </div>
+            <button type="submit" class="btn">Purchase</button>
+        </form>
+    </div>
+</body>
+</html>

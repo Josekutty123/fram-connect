@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Purchase Successful - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#F0FFF0;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;background:#A8E6A3;}
+.logo{font-size:30px;font-weight:bold;color:white;}
+.container{width:90%;max-width:500px;margin:80px auto;background:white;padding:40px;border-radius:15px;box-shadow:0px 5px 15px rgba(0,0,0,0.1);text-align:center;}
+h1{color:#5CB338;margin-bottom:10px;}
+.success-icon{font-size:60px;color:#5CB338;margin-bottom:20px;}
+.details{background:#E7F8EB;padding:20px;border-radius:10px;text-align:left;margin-top:20px;margin-bottom:30px;}
+.details p{margin-bottom:10px;font-size:15px;}
+.btn{display:inline-block;background:#5CB338;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-weight:bold;transition:0.3s;}
+.btn:hover{background:#4A9B2E;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect</div>
+</nav>
+
+<div class="container">
+    <div class="success-icon">✓</div>
+    <h1>Purchase Successful!</h1>
+    <p>Your order has been placed successfully.</p>
+    
+    <div class="details">
+        <p><strong>Product Name:</strong> {{ item_name }}</p>
+        <p><strong>Product Type:</strong> {{ item_type }}</p>
+        <p><strong>Quantity Purchased:</strong> {{ quantity }}</p>
+        <p><strong>Price per Unit:</strong> ₹{{ price_per_unit }}</p>
+        <p><strong>Total Amount Paid:</strong> ₹{{ total_amount }}</p>
+    </div>
+    
+    <p style="margin-bottom:20px;font-weight:bold;color:#2F7A3E;">Remaining Balance: ₹{{ current_balance }}</p>
+    
+    <a href="{% url 'dashboard' %}" class="btn">Back to Dashboard</a>
+</div>
+</body>
+</html>

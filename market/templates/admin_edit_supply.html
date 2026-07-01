@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit {{ item_type|title }} - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(rgba(168,230,163,0.75), rgba(168,230,163,0.75)),url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');background-size:cover;background-position:center;min-height:100vh;}
+nav{background:#A8E6A3;padding:20px 80px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:26px;font-weight:bold;color:white;}
+.container{width:50%;margin:50px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+h2{color:#5CB338;margin-bottom:20px;text-transform:capitalize;}
+.form-group{margin-bottom:15px;}
+label{display:block;margin-bottom:5px;font-weight:500;}
+input[type="text"], input[type="number"], select, textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:5px;}
+.btn{width:100%;padding:12px;background:#5CB338;color:white;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;margin-top:10px;}
+.btn:hover{background:#4aa42f;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect - Admin</div>
+    <div>
+        <a href="{% url 'admin_farm_supplies' %}" style="color:white;text-decoration:none;font-weight:bold;">Back to Farm Supplies</a>
+    </div>
+</nav>
+<div class="container">
+    <h2>Edit {{ item_type|title }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ item.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="4" required>{{ item.description }}</textarea>
+        </div>
+        <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number" step="0.01" name="price" value="{% if item_type == 'fertilizer' %}{{ item.price_per_kg }}{% else %}{{ item.price }}{% endif %}" required>
+        </div>
+        <div class="form-group">
+            <label>Quantity Available</label>
+            <input type="number" name="quantity_available" value="{{ item.quantity_available }}" required>
+        </div>
+        
+        {% if item_type == 'fertilizer' %}
+        <div class="form-group">
+            <label>Unit</label>
+            <input type="text" name="unit" value="{{ item.unit }}" required>
+        </div>
+        {% elif item_type == 'seed' %}
+        <div class="form-group">
+            <label>Unit</label>
+            <input type="text" name="unit" value="{{ item.unit }}" required>
+        </div>
+        <div class="form-group">
+            <label>Seed Type</label>
+            <input type="text" name="seed_type" value="{{ item.seed_type }}" required>
+        </div>
+        {% elif item_type == 'plant' %}
+        <div class="form-group">
+            <label>Plant Category</label>
+            <input type="text" name="plant_category" value="{{ item.plant_category }}" required>
+        </div>
+        {% endif %}
+        
+        <div class="form-group">
+            <label style="display:inline-block;">
+                <input type="checkbox" name="is_available" {% if item.is_available %}checked{% endif %}> 
+                Is Available
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>Current Image</label>
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="Image" width="100" style="display:block;margin-bottom:10px;">
+            {% else %}
+                <p>No image uploaded.</p>
+            {% endif %}
+            <label>Update Image (Optional)</label>
+            <input type="file" name="image" accept="image/*">
+        </div>
+        <button type="submit" class="btn">Update {{ item_type|title }}</button>
+    </form>
+</div>
+</body>
+</html>

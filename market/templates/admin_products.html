@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #F0FFF0; }
+        nav { background: #A8E6A3; padding: 20px 80px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 30px; font-weight: bold; color: white; }
+        .home-btn { background: white; color: #5CB338; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        .home-btn:hover { background: #5CB338; color: white; }
+        
+        .container { width: 90%; max-width: 1200px; margin: 40px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .heading { text-align: center; color: #2C662C; margin-bottom: 30px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #E7F8EB; color: #2C662C; font-weight: 600; }
+        tr:hover { background: #F9F9F9; }
+        .status-badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .status-available { background: #E7F8EB; color: #2F7A3E; }
+        .status-unavailable { background: #FDECEC; color: #8B2A2A; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Farm Connect Admin</div>
+        <a href="{% url 'admin_dashboard' %}" class="home-btn">Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="heading">All Products Added By Farmers</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Farmer Name</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>₹{{ product.price }}</td>
+                    <td>{{ product.quantity }} {{ product.unit }}</td>
+                    <td>{{ product.farmer.name }}</td>
+                    <td>
+                        {% if product.is_available %}
+                            <span class="status-badge status-available">Available</span>
+                        {% else %}
+                            <span class="status-badge status-unavailable">Unavailable</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 30px; color: gray;">No products available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

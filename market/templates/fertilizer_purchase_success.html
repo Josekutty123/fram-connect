@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Purchase Successful - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#F0FFF0;display:flex;align-items:center;justify-content:center;height:100vh;}
+.card{background:white;padding:50px;border-radius:15px;box-shadow:0px 5px 15px rgba(0,0,0,0.1);text-align:center;width:500px;}
+.success-icon{font-size:60px;color:#5CB338;margin-bottom:20px;}
+h1{color:#5CB338;margin-bottom:20px;}
+.details{text-align:left;margin-top:20px;margin-bottom:30px;background:#f9f9f9;padding:20px;border-radius:10px;}
+.details p{margin-bottom:10px;font-size:16px;}
+.btn{display:inline-block;background:#5CB338;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-weight:bold;transition:0.4s;}
+.btn:hover{background:#4A9B2E;}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="success-icon">✔️</div>
+    <h1>Purchase Successful</h1>
+    <p>Your fertilizer purchase has been completed successfully.</p>
+    
+    <div class="details">
+        <p><strong>Fertilizer Name:</strong> {{ fertilizer_name }}</p>
+        <p><strong>Quantity Purchased:</strong> {{ quantity }} kg</p>
+        <p><strong>Price per kg:</strong> ₹{{ price_per_kg }}</p>
+        <p><strong>Total Amount Paid:</strong> ₹{{ total_amount }}</p>
+        <p><strong>Remaining Balance:</strong> ₹{{ current_balance }}</p>
+    </div>
+    
+    <a href="{% url 'dashboard' %}" class="btn">Back to Dashboard</a>
+</div>
+</body>
+</html>

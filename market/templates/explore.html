@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Products - Farm Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #F0FFF0;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: #A8E6A3;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .home-btn {
+            background: white;
+            color: #5CB338;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #5CB338;
+            color: white;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            color: #2C662C;
+            margin-bottom: 40px;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #E7F8EB;
+            color: #888;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2C662C;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: #5CB338;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .farmer-box {
+            background: #E7F8EB;
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: #2F7A3E;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .product-details {
+            color: gray;
+            line-height: 22px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #E7F8EB;
+            color: #2F7A3E;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #5CB338;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .buy-btn:hover {
+            background: #4A962B;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            Farm Connect
+        </div>
+
+        <a href="/" class="home-btn">
+            Home
+        </a>
+
+    </nav>
+
+    <!-- CONTAINER -->
+
+    <div class="container">
+
+        <h1 class="heading">
+            Explore Products
+        </h1>
+
+        {% if market_status.is_open %}
+            {% if products %}
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                <div class="product-card">
+
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="product-img">
+                    {% else %}
+                    <div class="no-image">
+                        No Image Available
+                    </div>
+                    {% endif %}
+
+                    <div class="product-info">
+
+                        <div class="product-title">
+                            {{ product.name }}
+                        </div>
+
+                        <div class="product-price">
+                            ₹{{ product.price }} / {{ product.unit }}
+                        </div>
+
+                        <div class="farmer-box">
+                            👨‍🌾 Sold by : {{ product.farmer.name }}
+                        </div>
+
+                        <div class="product-details">
+
+                            <strong>Category :</strong>
+                            {{ product.category }}
+
+                            <br>
+
+                            <strong>Stock :</strong>
+                            {{ product.quantity }} {{ product.unit }}
+
+                            <br><br>
+
+                            {{ product.description }}
+
+                        </div>
+
+                        {% if product.is_available %}
+
+                        <div class="status">
+                            ✅ Available
+                        </div>
+                        
+                        <a href="{% url 'purchase' product.id %}" class="buy-btn">Buy Product</a>
+
+                        {% else %}
+
+                        <div class="status" style="background:#FDECEC;color:red;">
+                            ❌ Unavailable
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h2>No Products Available</h2>
+
+                <p>
+                    No products have been added yet.
+                </p>
+
+            </div>
+
+            {% endif %}
+        {% else %}
+            <div class="empty">
+                <h2>Market is currently closed.</h2>
+                <p>Products are available only when the Admin opens the market.</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

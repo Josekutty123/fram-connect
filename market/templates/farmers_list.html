@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#F0FFF0;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#A8E6A3;
+}
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+.logout a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+.hero{
+    text-align:center;
+    padding:50px 20px 20px;
+}
+.hero h1{
+    color:#5CB338;
+    font-size:40px;
+}
+.hero p{
+    color:gray;
+    margin-top:10px;
+    font-size:18px;
+}
+.list-container{
+    width:90%;
+    max-width: 900px;
+    margin:20px auto 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+.card h3{
+    color:#5CB338;
+    margin-bottom:10px;
+    font-size: 22px;
+}
+.card p{
+    color:gray;
+    margin-bottom:10px;
+    font-size: 16px;
+}
+.btn{
+    display:inline-block;
+    background:#5CB338;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:8px;
+    transition:0.4s;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 15px;
+}
+.btn:hover{
+    background:#4A9B2E;
+}
+.btn-secondary {
+    background: #777;
+    text-align: center;
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+}
+.btn-secondary:hover {
+    background: #555;
+}
+footer{
+    background:#A8E6A3;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+@media(max-width:768px){
+    nav{
+        padding:20px;
+        flex-direction:column;
+    }
+    .hero h1{
+        font-size:30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Farm Connect</div>
+    <div class="logout"><a href="{% url 'logout' %}">Logout</a></div>
+</nav>
+
+<div class="hero">
+    <h1>💬 Connect with Farmers</h1>
+    <p>Select a farmer below to start chatting.</p>
+</div>
+
+<div class="list-container">
+    {% for f in farmers %}
+    <div class="card">
+        <div>
+            <h3>{{ f.name }}</h3>
+            <p><strong>Place:</strong> {{ f.place }}</p>
+            <p><strong>Email:</strong> {{ f.email }}</p>
+        </div>
+        <a href="{% url 'chat' f.id %}" class="btn">Chat</a>
+    </div>
+    {% empty %}
+    <p style="text-align: center; width: 100%; color: gray;">No other farmers found.</p>
+    {% endfor %}
+</div>
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+
+<footer>
+    © 2026 Farm Connect. All Rights Reserved.
+</footer>
+
+</body>
+</html>

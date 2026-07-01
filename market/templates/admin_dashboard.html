@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard - Farm Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:
+                linear-gradient(rgba(168, 230, 163, 0.75), rgba(168, 230, 163, 0.75)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #A8E6A3;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* WELCOME */
+        .welcome {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 26px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        /* BOX CONTAINER */
+        .box-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARD BOX */
+        .box {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-8px);
+        }
+
+        .box h2 {
+            color: #5CB338;
+            margin-bottom: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #5CB338;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #4aa42f;
+        }
+
+        .market-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .status-banner {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .status-banner.open {
+            background: #E9F7EA;
+            color: #2C7C30;
+            border: 1px solid #BDE7BA;
+        }
+
+        .status-banner.closed {
+            background: #FCE7E7;
+            color: #A82B2B;
+            border: 1px solid #F3B8B8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Farm Connect</div>
+    </nav>
+
+    <div class="welcome">
+        Welcome Admin {{ admin.name }}
+    </div>
+
+    <!-- STATS BOXES -->
+    <div class="box-container"
+        style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 20px;">
+        <div class="box">
+            <h3>Total Farmers</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">{{ total_farmers }}</p>
+        </div>
+        <div class="box">
+            <h3>Total Products</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">{{ total_products }}</p>
+        </div>
+        <div class="box">
+            <h3>Total Purchase</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">{{ total_orders }}</p>
+        </div>
+    </div>
+
+    <div class="box-container" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 20px;">
+        <div class="box">
+            <h3>Product Revenue</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">₹{{ product_revenue }}</p>
+        </div>
+        <div class="box">
+            <h3>Farm Supplies Revenue</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">₹{{ farm_supplies_revenue }}</p>
+        </div>
+        <div class="box">
+            <h3>Overall Revenue</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #5CB338;">₹{{ overall_revenue }}</p>
+        </div>
+    </div>
+
+    <!-- MAIN ACTIONS -->
+    <div class="box-container">
+
+        <!-- FARMER LIST BOX -->
+        <div class="box">
+            <h2>Farmers</h2>
+            <a href="/admin-farmers/">
+                <button>View Farmer List</button>
+            </a>
+        </div>
+
+        <!-- MARKET STATUS BOX -->
+        <div class="box market-box">
+            <h2>Market Status</h2>
+            <div class="status-banner {% if market_status.is_open %}open{% else %}closed{% endif %}">
+                {% if market_status.is_open %}
+                Market is OPEN
+                {% else %}
+                Market is CLOSED
+                {% endif %}
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" name="action" value="open" style="margin-bottom: 10px;">Open Market</button>
+                <button type="submit" name="action" value="close">Close Market</button>
+            </form>
+        </div>
+
+        <!-- PRODUCT LIST BOX -->
+        <div class="box">
+            <h2>Products</h2>
+            <a href="{% url 'admin_products' %}">
+                <button>Product List</button>
+            </a>
+        </div>
+
+        <!-- PURCHASE HISTORY BOX -->
+        <div class="box">
+            <h2>Purchases</h2>
+            <a href="{% url 'admin_purchases' %}">
+                <button>Purchase History</button>
+            </a>
+        </div>
+
+        <!-- FARM SUPPLIES BOX -->
+        <div class="box">
+            <h2>Farm Supplies</h2>
+            <a href="{% url 'admin_farm_supplies' %}">
+                <button>Manage Farm Supplies</button>
+            </a>
+        </div>
+
+        <!-- FARM SUPPLY SALES BOX -->
+        <div class="box">
+            <h2>Farm Supply Sales</h2>
+            <a href="{% url 'admin_farm_supply_history' %}">
+                <button>Farm Supply Sales List</button>
+            </a>
+        </div>
+
+        <!-- LOGOUT BOX -->
+        <div class="box">
+            <h2>Session</h2>
+            <a href="/admin-logout/">
+                <button>Logout</button>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

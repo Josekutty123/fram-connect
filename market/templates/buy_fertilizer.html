@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buy Fertilizer - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#F0FFF0;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;background:#A8E6A3;}
+.logo{font-size:30px;font-weight:bold;color:white;}
+.back-btn{color:white;text-decoration:none;font-size:18px;font-weight:bold;}
+.container{width:90%;max-width:450px;margin:50px auto;background:white;border-radius:15px;box-shadow:0px 5px 15px rgba(0,0,0,0.1);overflow:hidden;}
+.product-img {width: 100%; height: 200px; object-fit: cover;}
+.no-image {width: 100%; height: 200px; display: flex; justify-content: center; align-items: center; background: #E7F8EB; color: #888;}
+.card-content {padding:30px;}
+h2{color:#5CB338;margin-bottom:20px;text-align:center;}
+.info-box{background:#E7F8EB;padding:15px;border-radius:8px;margin-bottom:20px;border:1px solid #B5E6B6;}
+.info-box p{margin-bottom:5px;font-size:14px;}
+.form-group{margin-bottom:20px;}
+label{display:block;margin-bottom:8px;font-weight:500;font-size:14px;}
+input[type="text"], input[type="number"]{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:14px;}
+.btn{width:100%;background:#5CB338;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;transition:0.4s;margin-top:10px;}
+.btn:hover{background:#4A9B2E;}
+.error{background:#FDECEC;color:#8B2A2A;padding:15px;border-radius:8px;margin-bottom:20px;border:1px solid #F2B7B7;text-align:center;font-size:14px;}
+.summary{background:#f9f9f9;padding:15px;border-radius:8px;margin-bottom:20px;text-align:center;font-size:14px;}
+</style>
+<script>
+function calculateTotal() {
+    var price = parseFloat(document.getElementById('price').value);
+    var qty = parseFloat(document.getElementById('quantity').value);
+    var balance = parseFloat(document.getElementById('balance').value);
+    if (!isNaN(qty) && qty > 0) {
+        var total = price * qty;
+        document.getElementById('totalAmount').innerText = "This fertilizer purchase costs ₹" + total.toFixed(2) + ".";
+        if (total > balance) {
+            document.getElementById('totalAmount').style.color = 'red';
+        } else {
+            document.getElementById('totalAmount').style.color = 'black';
+        }
+    } else {
+        document.getElementById('totalAmount').innerText = "";
+    }
+}
+function confirmPurchase(event) {
+    var price = parseFloat(document.getElementById('price').value);
+    var qty = parseFloat(document.getElementById('quantity').value);
+    var balance = parseFloat(document.getElementById('balance').value);
+    var total = price * qty;
+    
+    if (total > balance) {
+        alert("Insufficient balance. You cannot purchase this fertilizer.");
+        event.preventDefault();
+        return false;
+    }
+    
+    return confirm("Your total earnings balance is ₹" + balance.toFixed(2) + ".\nThis fertilizer purchase costs ₹" + total.toFixed(2) + ".\nDo you want to continue?");
+}
+</script>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect</div>
+    <a href="{% url 'fertilizer_list' %}" class="back-btn">Cancel</a>
+</nav>
+
+<div class="container">
+    {% if fertilizer.image %}
+        <img src="{{ fertilizer.image.url }}" class="product-img" alt="{{ fertilizer.name }}">
+    {% else %}
+        <div class="no-image">No Image Available</div>
+    {% endif %}
+
+    <div class="card-content">
+        <h2>Buy {{ fertilizer.name }}</h2>
+        
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <div class="info-box">
+            <p><strong>Farmer Name:</strong> {{ farmer.name }}</p>
+            <p><strong>Available Balance:</strong> ₹{{ current_balance }}</p>
+            <p><strong>Price per Kg:</strong> ₹{{ fertilizer.price_per_kg }}</p>
+            <p><strong>Available Stock:</strong> {{ fertilizer.quantity_available }} kg</p>
+        </div>
+
+        <form method="post" onsubmit="return confirmPurchase(event)">
+            {% csrf_token %}
+            <input type="hidden" id="price" value="{{ fertilizer.price_per_kg }}">
+            <input type="hidden" id="balance" value="{{ current_balance }}">
+            
+            <div class="form-group">
+                <label>Quantity to Buy (Kg)</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="{{ fertilizer.quantity_available }}" required oninput="calculateTotal()">
+            </div>
+            
+            <div class="summary">
+                <p style="font-weight:bold;">Your current balance is ₹{{ current_balance }}.</p>
+                <p id="totalAmount" style="font-weight:bold; margin-top:5px;"></p>
+            </div>
+            
+            <button type="submit" class="btn">Confirm Purchase</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

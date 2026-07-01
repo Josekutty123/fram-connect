@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fertilizer Purchase History - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#F0FFF0;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;background:#A8E6A3;}
+.logo{font-size:30px;font-weight:bold;color:white;}
+.back-btn{color:white;text-decoration:none;font-size:18px;font-weight:bold;}
+.container{width:90%;margin:50px auto;background:white;padding:40px;border-radius:15px;box-shadow:0px 5px 15px rgba(0,0,0,0.1);}
+h2{color:#5CB338;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th, td{padding:15px;text-align:left;border-bottom:1px solid #eee;}
+th{background-color:#5CB338;color:white;}
+tr:hover{background-color:#f9f9f9;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect</div>
+    <a href="{% url 'dashboard' %}" class="back-btn">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>My Fertilizer Purchases</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Fertilizer Name</th>
+            <th>Quantity (Kg)</th>
+            <th>Price / Kg</th>
+            <th>Total Amount</th>
+        </tr>
+        {% for purchase in purchases %}
+        <tr>
+            <td>{{ purchase.purchased_at|date:"M d, Y H:i" }}</td>
+            <td>{{ purchase.fertilizer.name }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>₹{{ purchase.price_per_kg }}</td>
+            <td style="font-weight:bold; color:#5CB338;">₹{{ purchase.total_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center; padding: 30px;">You have not purchased any fertilizers yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

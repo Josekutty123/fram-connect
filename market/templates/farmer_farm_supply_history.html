@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farm Supply Purchases - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#F0FFF0;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;background:#A8E6A3;}
+.logo{font-size:30px;font-weight:bold;color:white;}
+.back-btn{color:white;text-decoration:none;font-size:18px;font-weight:bold;}
+.container{width:90%;margin:50px auto;background:white;padding:40px;border-radius:15px;box-shadow:0px 5px 15px rgba(0,0,0,0.1);}
+h2{color:#5CB338;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th, td{padding:15px;text-align:left;border-bottom:1px solid #eee;}
+th{background-color:#5CB338;color:white;}
+tr:hover{background-color:#f9f9f9;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect</div>
+    <a href="{% url 'dashboard' %}" class="back-btn">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+    <h2>My Farm Supply Purchases</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Item Name</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>Price / Unit</th>
+            <th>Total Amount</th>
+        </tr>
+        {% for purchase in purchases %}
+        <tr>
+            <td>
+                {% if purchase.purchase_date %}
+                    {{ purchase.purchase_date|date:"d M Y H:i" }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>{{ purchase.item_name }}</td>
+            <td>{{ purchase.item_type|title }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>
+                {% if purchase.price_per_unit %}
+                    ₹{{ purchase.price_per_unit }}
+                {% else %}
+                    ₹0.00
+                {% endif %}
+            </td>
+            <td style="font-weight:bold; color:#5CB338;">
+                {% if purchase.total_amount %}
+                    ₹{{ purchase.total_amount }}
+                {% else %}
+                    ₹0.00
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align: center; padding: 30px;">You have not purchased any farm supplies yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

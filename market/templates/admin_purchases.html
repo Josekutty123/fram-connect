@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase History - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #F0FFF0; }
+        nav { background: #A8E6A3; padding: 20px 80px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 30px; font-weight: bold; color: white; }
+        .home-btn { background: white; color: #5CB338; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        .home-btn:hover { background: #5CB338; color: white; }
+        
+        .container { width: 95%; max-width: 1300px; margin: 40px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .heading { text-align: center; color: #2C662C; margin-bottom: 20px; }
+        .summary { background: #E7F8EB; padding: 20px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .summary p { font-size: 18px; color: #2C662C; }
+        .summary h3 { font-size: 32px; color: #5CB338; margin-top: 10px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #E7F8EB; color: #2C662C; font-weight: 600; }
+        tr:hover { background: #F9F9F9; }
+        .amount { font-weight: bold; color: #5CB338; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Farm Connect Admin</div>
+        <a href="{% url 'admin_dashboard' %}" class="home-btn">Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="heading">All Purchase History</h2>
+
+        <div class="summary">
+            <p>Market Revenue</p>
+            <h3>₹{{ total_revenue }}</h3>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Customer Name</th>
+                    <th>Product Name</th>
+                    <th>Farmer Name</th>
+                    <th>Quantity</th>
+                    <th>Price/Unit</th>
+                    <th>Total Amount</th>
+                    <th>Admin Share (20%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for purchase in purchases %}
+                <tr>
+                    <td>{{ purchase.purchase_date|date:"d M Y" }}</td>
+                    <td>{{ purchase.customer_name }}</td>
+                    <td>{{ purchase.product.name }}</td>
+                    <td>{{ purchase.farmer.name }}</td>
+                    <td>{{ purchase.quantity }} {{ purchase.unit }}</td>
+                    <td>₹{{ purchase.price_per_unit }}</td>
+                    <td>₹{{ purchase.total_amount }}</td>
+                    <td class="amount">₹{{ purchase.admin_amount }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 30px; color: gray;">No purchases yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Farm Supplies - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(rgba(168,230,163,0.75), rgba(168,230,163,0.75)),url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');background-size:cover;background-position:center;min-height:100vh;}
+nav{background:#A8E6A3;padding:20px 80px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:26px;font-weight:bold;color:white;}
+.container{width:90%;max-width:1200px;margin:50px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+h2{color:#5CB338;margin-bottom:20px; border-bottom: 2px solid #5CB338; padding-bottom: 5px;}
+table{width:100%;border-collapse:collapse;margin-top:20px; margin-bottom: 40px;}
+th, td{padding:12px;text-align:left;border-bottom:1px solid #ddd;}
+th{background-color:#5CB338;color:white;}
+.btn{padding:10px 15px;background:#5CB338;color:white;text-decoration:none;border-radius:5px;display:inline-block;border:none;cursor:pointer;}
+.btn:hover{background:#4aa42f;}
+.btn-danger{background:#E74C3C;}
+.btn-danger:hover{background:#C0392B;}
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-top: 30px;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect - Admin</div>
+    <div>
+        <a href="{% url 'admin_dashboard' %}" class="btn" style="background:white;color:#5CB338;">Dashboard</a>
+    </div>
+</nav>
+<div class="container">
+    <h1 style="color: #2C7C30; text-align: center; margin-bottom: 20px;">Manage Farm Supplies</h1>
+
+    <!-- Fertilizers -->
+    <div class="section-header">
+        <h2>Fertilizers</h2>
+        <a href="{% url 'admin_add_supply' 'fertilizer' %}" class="btn">Add Fertilizer</a>
+    </div>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th>Added On</th>
+            <th>Actions</th>
+        </tr>
+        {% for item in fertilizers %}
+        <tr>
+            <td>
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" width="50" height="50" style="border-radius: 5px;">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price_per_kg }} / {{ item.unit }}</td>
+            <td>{{ item.quantity_available }}</td>
+            <td>{% if item.is_available %}Active{% else %}Inactive{% endif %}</td>
+            <td>{{ item.created_at|date:"M d, Y" }}</td>
+            <td>
+                <a href="{% url 'admin_edit_supply' 'fertilizer' item.id %}" class="btn" style="padding: 5px 10px; font-size: 14px;">Edit</a>
+                <a href="{% url 'admin_delete_supply' 'fertilizer' item.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 14px;" onclick="return confirm('Delete this fertilizer?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align: center;">No fertilizers found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <!-- Seeds -->
+    <div class="section-header">
+        <h2>Seeds</h2>
+        <a href="{% url 'admin_add_supply' 'seed' %}" class="btn">Add Seed</a>
+    </div>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th>Added On</th>
+            <th>Actions</th>
+        </tr>
+        {% for item in seeds %}
+        <tr>
+            <td>
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" width="50" height="50" style="border-radius: 5px;">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.seed_type }}</td>
+            <td>₹{{ item.price }} / {{ item.unit }}</td>
+            <td>{{ item.quantity_available }}</td>
+            <td>{% if item.is_available %}Active{% else %}Inactive{% endif %}</td>
+            <td>{{ item.created_at|date:"M d, Y" }}</td>
+            <td>
+                <a href="{% url 'admin_edit_supply' 'seed' item.id %}" class="btn" style="padding: 5px 10px; font-size: 14px;">Edit</a>
+                <a href="{% url 'admin_delete_supply' 'seed' item.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 14px;" onclick="return confirm('Delete this seed?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align: center;">No seeds found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <!-- Plants -->
+    <div class="section-header">
+        <h2>Plants</h2>
+        <a href="{% url 'admin_add_supply' 'plant' %}" class="btn">Add Plant</a>
+    </div>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th>Added On</th>
+            <th>Actions</th>
+        </tr>
+        {% for item in plants %}
+        <tr>
+            <td>
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" width="50" height="50" style="border-radius: 5px;">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.plant_category }}</td>
+            <td>₹{{ item.price }} / Plant</td>
+            <td>{{ item.quantity_available }}</td>
+            <td>{% if item.is_available %}Active{% else %}Inactive{% endif %}</td>
+            <td>{{ item.created_at|date:"M d, Y" }}</td>
+            <td>
+                <a href="{% url 'admin_edit_supply' 'plant' item.id %}" class="btn" style="padding: 5px 10px; font-size: 14px;">Edit</a>
+                <a href="{% url 'admin_delete_supply' 'plant' item.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 14px;" onclick="return confirm('Delete this plant?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align: center;">No plants found.</td></tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>

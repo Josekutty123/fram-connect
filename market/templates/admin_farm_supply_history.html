@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farm Supply Purchases - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(rgba(168,230,163,0.75), rgba(168,230,163,0.75)),url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');background-size:cover;background-position:center;min-height:100vh;}
+nav{background:#A8E6A3;padding:20px 80px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:26px;font-weight:bold;color:white;}
+.container{width:90%;max-width:1200px;margin:50px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+h2{color:#5CB338;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th, td{padding:12px;text-align:left;border-bottom:1px solid #ddd;}
+th{background-color:#5CB338;color:white;}
+.btn{padding:10px 15px;background:#5CB338;color:white;text-decoration:none;border-radius:5px;display:inline-block;border:none;}
+.btn:hover{background:#4aa42f;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect - Admin</div>
+    <div>
+        <a href="{% url 'admin_dashboard' %}" class="btn" style="background:white;color:#5CB338;">Dashboard</a>
+    </div>
+</nav>
+<div class="container">
+    <h2>Farm Supply Purchase History</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Farmer</th>
+            <th>Item Name</th>
+            <th>Type</th>
+            <th>Qty</th>
+            <th>Price / Unit</th>
+            <th>Total Amount</th>
+        </tr>
+        {% for purchase in purchases %}
+        <tr>
+            <td>
+                {% if purchase.purchase_date %}
+                    {{ purchase.purchase_date|date:"d M Y H:i" }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>
+                {% if purchase.farmer %}
+                    {{ purchase.farmer.name }}
+                {% else %}
+                    Unknown Farmer
+                {% endif %}
+            </td>
+            <td>{{ purchase.item_name }}</td>
+            <td>{{ purchase.item_type|title }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>
+                {% if purchase.price_per_unit %}
+                    ₹{{ purchase.price_per_unit }}
+                {% else %}
+                    ₹0.00
+                {% endif %}
+            </td>
+            <td style="font-weight:bold; color:#5CB338;">
+                {% if purchase.total_amount %}
+                    ₹{{ purchase.total_amount }}
+                {% else %}
+                    ₹0.00
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center;">No purchases yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

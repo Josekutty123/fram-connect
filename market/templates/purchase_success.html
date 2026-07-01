@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Successful - Farm Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #F0FFF0;
+        }
+
+        nav {
+            background: #A8E6A3;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .home-btn {
+            background: white;
+            color: #5CB338;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #5CB338;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 100px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #5CB338;
+            margin-bottom: 20px;
+        }
+
+        .heading {
+            color: #2C662C;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .message {
+            color: gray;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid #A8E6A3;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .details-card p {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #E7F8EB;
+            padding-bottom: 8px;
+        }
+
+        .details-card p:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .details-card strong {
+            color: #2C662C;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #5CB338;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #4A9B2E;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Farm Connect</div>
+    </nav>
+
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h2 class="heading">Purchase Successful!</h2>
+
+        {% if customer_name %}
+        <div class="details-card">
+            <p><strong>Customer:</strong> <span>{{ customer_name }}</span></p>
+            <p><strong>Product:</strong> <span>{{ product.name }}</span></p>
+            <p><strong>Quantity:</strong> <span>{{ quantity }} {{ product.unit }}</span></p>
+            <p><strong>Price Per {{ product.unit }}:</strong> <span>₹{{ price_per_unit }}</span></p>
+            <p><strong>Total Price:</strong> <span>₹{{ total_amount }}</span></p>
+
+        </div>
+        {% else %}
+        <p class="message">Your order has been placed successfully. Thank you for shopping with Farm Connect!</p>
+        {% endif %}
+
+        <a href="{% url 'explore_products' %}" class="btn">Explore More Products</a>
+    </div>
+</body>
+
+</html>

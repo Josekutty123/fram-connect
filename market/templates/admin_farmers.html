@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmers List - Farm Connect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(168,230,163,0.75), rgba(168,230,163,0.75)),
+    url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+}
+
+/* NAV */
+nav{
+    background:#A8E6A3;
+    padding:20px 80px;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* TABLE */
+.table-box{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#5CB338;
+    color:white;
+}
+
+tr:hover{
+    background:#f2fff2;
+}
+
+.back-btn{
+    display:inline-block;
+    margin:20px;
+    padding:10px 20px;
+    background:#5CB338;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    Farmers List
+</nav>
+
+<a class="back-btn" href="/admin-dashboard/">Back</a>
+
+<div class="table-box">
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Place</th>
+        <th>Phone</th>
+        <th>Join Date</th>
+    </tr>
+
+    {% for farmer in farmers %}
+    <tr>
+        <td>{{ farmer.id }}</td>
+        <td>{{ farmer.name }}</td>
+        <td>{{ farmer.email }}</td>
+        <td>{{ farmer.place }}</td>
+        <td>{{ farmer.phone }}</td>
+        <td>{{ farmer.join_date }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard - Farm Connect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#F0FFF0;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#A8E6A3;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+
+.logout a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* Hero */
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero h1{
+    color:#5CB338;
+    font-size:40px;
+}
+
+.hero p{
+    color:gray;
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* Dashboard Cards */
+
+.dashboard{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h2{
+    color:#5CB338;
+    margin-bottom:20px;
+}
+
+.card p{
+    color:gray;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+    background:#5CB338;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:#4A9B2E;
+}
+
+/* Status */
+
+.status-text{
+    padding:18px 20px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+}
+
+.status-text.open{
+    background:#E7F8EB;
+    color:#2F7A3E;
+    border:1px solid #B5E6B6;
+}
+
+.status-text.closed{
+    background:#FDECEC;
+    color:#8B2A2A;
+    border:1px solid #F2B7B7;
+}
+
+.btn-disabled{
+    background:#9DC29D;
+    cursor:not-allowed;
+}
+
+/* Footer */
+
+footer{
+    background:#A8E6A3;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+
+    nav{
+        padding:20px;
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="logo">
+Farm Connect
+</div>
+
+<div class="logout">
+<a href="{% url 'logout' %}">Logout</a>
+</div>
+
+</nav>
+
+<div class="hero">
+
+<h1>👨‍🌾 Welcome {{ farmer.name }}</h1>
+
+<p>
+Welcome to Farm Connect. Manage your products and profile easily.
+</p>
+
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+
+<h2>Market Status</h2>
+
+<p class="status-text {% if market_status.is_open %}open{% else %}closed{% endif %}">
+    {% if market_status.is_open %}
+        🟢 Market is OPEN - You can add products.
+    {% else %}
+        🔴 Market is CLOSED - Product adding is disabled.
+    {% endif %}
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Add Product</h2>
+
+<p>
+Add vegetables, fruits, dairy products, seeds and other products.
+</p>
+
+{% if market_status.is_open %}
+    <a href="{% url 'add_product' %}" class="btn">Add Product</a>
+{% else %}
+    <button class="btn btn-disabled" disabled>Market Closed</button>
+    <p style="color:red; margin-top:10px; font-weight:bold;">You can add products only when the Admin opens the market.</p>
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<h2>View Products</h2>
+
+<p>
+View and manage all the products you have listed.
+</p>
+
+<a href="/view-products/" class="btn">
+View Products
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Profile</h2>
+
+<p>
+Update your personal information and account settings.
+</p>
+
+<a href="/profile/" class="btn">
+Profile
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Total Earnings</h2>
+
+<p>
+Your total earnings from all sales.
+</p>
+
+<p style="font-size: 24px; font-weight: bold; color: #5CB338;">
+₹{{ total_earnings }}
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Farm Supplies Purchased</h2>
+
+<p>
+Total amount spent on farm supplies.
+</p>
+
+<div style="text-align: left; margin: 10px 0; font-size: 14px; color: #555;">
+    <p><strong>Fertilizers:</strong> ₹{{ total_fertilizer_purchases }}</p>
+    <p><strong>Seeds:</strong> ₹{{ total_seed_purchases }}</p>
+    <p><strong>Plants:</strong> ₹{{ total_plant_purchases }}</p>
+</div>
+
+<p style="font-size: 24px; font-weight: bold; color: #E74C3C;">
+₹{{ amount_spent_on_farm_supplies }}
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Current Balance</h2>
+
+<p>
+Available balance for purchases.
+</p>
+
+<p style="font-size: 24px; font-weight: bold; color: #5CB338;">
+₹{{ current_balance }}
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Product History</h2>
+
+<p>
+View your income summary and sales history.
+</p>
+
+<a href="{% url 'farmer_purchase_history' %}" class="btn">
+Sales History
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Buy Farm Supplies</h2>
+
+<p>
+Buy fertilizers, seeds, and plants.
+</p>
+
+<a href="{% url 'farm_supplies_list' %}" class="btn">
+Buy Farm Supplies
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>My Farm Supply Purchases</h2>
+
+<p>
+View your farm supply purchase history.
+</p>
+
+<a href="{% url 'farmer_farm_supply_history' %}" class="btn">
+Purchase History
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Messages</h2>
+
+<p>
+Connect and communicate with other farmers.
+</p>
+
+<a href="{% url 'farmers_list' %}" class="btn">
+Messages
+{% if unread_messages > 0 %}
+<span style="background:red; color:white; border-radius:50%; padding:2px 8px; font-size:12px; margin-left:5px;">{{ unread_messages }}</span>
+{% endif %}
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>Logout</h2>
+
+<p>
+Securely sign out from your Farm Connect account.
+</p>
+
+<a href="{% url 'logout' %}" class="btn">
+Logout
+</a>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Farm Connect. All Rights Reserved.
+
+</footer>
+
+</body>
+</html>

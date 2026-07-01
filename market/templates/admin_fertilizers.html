@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Fertilizers - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(rgba(168,230,163,0.75), rgba(168,230,163,0.75)),url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');background-size:cover;background-position:center;min-height:100vh;}
+nav{background:#A8E6A3;padding:20px 80px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:26px;font-weight:bold;color:white;}
+.container{width:90%;max-width:1200px;margin:50px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+h2{color:#5CB338;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th, td{padding:12px;text-align:left;border-bottom:1px solid #ddd;}
+th{background-color:#5CB338;color:white;}
+.btn{padding:10px 15px;background:#5CB338;color:white;text-decoration:none;border-radius:5px;display:inline-block;border:none;cursor:pointer;}
+.btn:hover{background:#4aa42f;}
+.btn-danger{background:#E74C3C;}
+.btn-danger:hover{background:#C0392B;}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Farm Connect - Admin</div>
+    <div>
+        <a href="{% url 'admin_dashboard' %}" class="btn" style="background:white;color:#5CB338;">Dashboard</a>
+    </div>
+</nav>
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Manage Fertilizers</h2>
+        <a href="{% url 'admin_add_fertilizer' %}" class="btn">Add New Fertilizer</a>
+    </div>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price/Kg</th>
+            <th>Available (kg)</th>
+            <th>Added On</th>
+            <th>Actions</th>
+        </tr>
+        {% for fertilizer in fertilizers %}
+        <tr>
+            <td>
+                {% if fertilizer.image %}
+                    <img src="{{ fertilizer.image.url }}" alt="{{ fertilizer.name }}" width="50" height="50" style="border-radius: 5px;">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ fertilizer.name }}</td>
+            <td>₹{{ fertilizer.price_per_kg }}</td>
+            <td>{{ fertilizer.quantity_available }}</td>
+            <td>{{ fertilizer.created_at|date:"M d, Y" }}</td>
+            <td>
+                <a href="{% url 'admin_edit_fertilizer' fertilizer.id %}" class="btn" style="padding: 5px 10px; font-size: 14px;">Edit</a>
+                <a href="{% url 'admin_delete_fertilizer' fertilizer.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 14px;" onclick="return confirm('Are you sure you want to delete this fertilizer?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align: center;">No fertilizers found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

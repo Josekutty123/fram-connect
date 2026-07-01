@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#F0FFF0;
+    color: #333;
+}
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#A8E6A3;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+    letter-spacing: 1px;
+}
+nav ul{
+    display:flex;
+    list-style:none;
+    align-items:center;
+    gap:20px;
+}
+nav ul li{
+    position:relative;
+}
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    padding:10px 18px;
+    display:block;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+nav ul li a:hover {
+    background: rgba(255,255,255,0.2);
+}
+.nav-btn{
+    background:white;
+    color:#5CB338 !important;
+}
+.nav-btn:hover{
+    background:#5CB338;
+    color:white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(92,179,56,0.3);
+}
+/* DROPDOWN */
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:white;
+    min-width:200px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    z-index:1000;
+    overflow: hidden;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+.dropdown:hover .dropdown-content{
+    display:block;
+    opacity: 1;
+    transform: translateY(0);
+}
+.dropdown-content a{
+    color:#5CB338 !important;
+    padding:12px 20px;
+    font-weight:500;
+    display:block;
+    text-decoration:none;
+    transition: all 0.2s ease;
+    border-radius: 0;
+    background: transparent;
+}
+.dropdown-content a:hover{
+    background:#F0FFF0;
+    padding-left: 25px;
+}
+/* HERO */
+.hero{
+    height:85vh;
+    background:
+    linear-gradient(rgba(74, 155, 46, 0.75), rgba(74, 155, 46, 0.65)),
+    url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.content{
+    width:80%;
+    max-width: 800px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.content h1{
+    font-size:65px;
+    color:white;
+    margin-bottom:20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.content p{
+    font-size:22px;
+    color:#f4f4f4;
+    margin-bottom:30px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+/* BUTTON */
+.btn{
+    padding:16px 35px;
+    background:#5CB338;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:700;
+    transition:all 0.3s ease;
+    display:inline-block;
+    border: 2px solid transparent;
+}
+.btn:hover{
+    background:#4A9B2E;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(92,179,56,0.4);
+}
+/* JOIN BOX */
+.join-box{
+    margin-top:35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+.join-box p{
+    font-size:20px;
+    margin-bottom:15px;
+    color: white;
+}
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.btn-outline:hover {
+    background: white;
+    color: #5CB338;
+}
+/* FEATURES */
+.features{
+    width:90%;
+    max-width: 1200px;
+    margin:80px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:40px;
+}
+.card{
+    background:white;
+    padding:40px 30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    border-bottom: 4px solid #5CB338;
+}
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 15px 40px rgba(92,179,56,0.15);
+}
+.card-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+.card h2{
+    color:#2C662C;
+    margin-bottom:15px;
+    font-size: 24px;
+}
+.card p{
+    color:#666;
+    font-size:16px;
+    line-height:1.6;
+}
+/* FOOTER */
+footer{
+    background:#A8E6A3;
+    color:#2C662C;
+    text-align:center;
+    padding:30px;
+    margin-top:60px;
+    font-weight: 600;
+}
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        padding:20px;
+    }
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:15px;
+    }
+    .content{
+        width: 90%;
+        padding: 30px 20px;
+    }
+    .content h1{
+        font-size:40px;
+    }
+    .content p {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Farm Connect</div>
+    <ul>
+        <li><a class="nav-btn" href="/">Home</a></li>
+        <li><a class="nav-btn" href="/about/">About</a></li>
+        <li><a class="nav-btn" href="#contact">Contact</a></li>
+        
+        <!-- LOGIN DROPDOWN -->
+        <li class="dropdown">
+            <a class="nav-btn" href="#">Login ▼</a>
+            <div class="dropdown-content">
+                <a href="/login/">👨‍🌾 Farmer Login</a>
+                <a href="/admin-login/">🛡️ Admin Login</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="content">
+        <h1>Farm Connect</h1>
+        <p>
+            An online open market platform enabling local farmers to sell directly to customers and connect with the agricultural community.
+        </p>
+        
+        <a href="/products/" class="btn">Explore Products</a>
+        
+        <div class="join-box">
+            <p>Ready to sell your fresh produce?</p>
+            <a href="/register/" class="btn btn-outline">Join as Farmer</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="card">
+        <div class="card-icon">🛒</div>
+        <h2>Sell Farm Products</h2>
+        <p>Farmers can sell fresh, organic products directly to customers with zero middlemen interference.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🤝</div>
+        <h2>Connect Farmers</h2>
+        <p>Build a strong network. Collaborate, share agricultural knowledge, and grow together.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔒</div>
+        <h2>Secure Marketplace</h2>
+        <p>A safe, controlled, and transparent buying & selling platform for all agricultural products.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    © 2026 Farm Connect. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Profile - Farm Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#F0FFF0;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#A8E6A3;
+}
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+.logout a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+.hero{
+    text-align:center;
+    padding:50px 20px 20px;
+}
+.hero h1{
+    color:#5CB338;
+    font-size:40px;
+}
+.messages {
+    width: 90%;
+    margin: 20px auto;
+    text-align: center;
+}
+.messages .success {
+    background: #E7F8EB;
+    color: #2F7A3E;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #B5E6B6;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.profile-container{
+    width:90%;
+    max-width: 900px;
+    margin:20px auto 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+.card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+.card h3{
+    color:#5CB338;
+    margin-bottom:15px;
+    font-size: 20px;
+}
+.card p{
+    color:#333;
+    font-size: 16px;
+    font-weight: 500;
+}
+.action-buttons {
+    text-align: center;
+    margin: 40px auto;
+}
+.btn{
+    display:inline-block;
+    background:#5CB338;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    transition:0.4s;
+    margin: 0 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+.btn:hover{
+    background:#4A9B2E;
+}
+.btn-secondary {
+    background: #777;
+}
+.btn-secondary:hover {
+    background: #555;
+}
+footer{
+    background:#A8E6A3;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+@media(max-width:768px){
+    nav{
+        padding:20px;
+        flex-direction:column;
+    }
+    .hero h1{
+        font-size:30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Farm Connect</div>
+    <div class="logout"><a href="{% url 'logout' %}">Logout</a></div>
+</nav>
+
+<div class="hero">
+    <h1>👨‍🌾 My Profile</h1>
+</div>
+
+<div class="messages">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<div class="profile-container">
+    <div class="card">
+        <h3>Name</h3>
+        <p>{{ farmer.name }}</p>
+    </div>
+    <div class="card">
+        <h3>Email</h3>
+        <p>{{ farmer.email }}</p>
+    </div>
+    <div class="card">
+        <h3>Phone Number</h3>
+        <p>{{ farmer.phone }}</p>
+    </div>
+    <div class="card">
+        <h3>Place</h3>
+        <p>{{ farmer.place }}</p>
+    </div>
+    <div class="card">
+        <h3>Address</h3>
+        <p>{{ farmer.address }}</p>
+    </div>
+    <div class="card">
+        <h3>Join Date</h3>
+        <p>{{ farmer.join_date|date:"F d, Y" }}</p>
+    </div>
+</div>
+
+<div class="action-buttons">
+    <a href="{% url 'edit_profile' %}" class="btn">Edit Profile</a>
+    <a href="{% url 'change_password' %}" class="btn">Change Password</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<footer>
+    © 2026 Farm Connect. All Rights Reserved.
+</footer>
+
+</body>
+</html>
